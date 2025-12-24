@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>智能回答助手</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial; padding: 20px; max-width: 800px; margin: auto; }
+        #chat { border: 2px solid #36c; padding: 15px; height: 400px; overflow-y: auto; margin: 10px 0; }
+        .user { color: #36c; margin: 10px 0; }
+        .ai { color: #090; margin: 10px 0; }
+        input { width: 300px; padding: 10px; font-size: 16px; border: 2px solid #ccc; }
+        button { padding: 10px 20px; background: #36c; color: white; border: none; font-size: 16px; }
+        .status { color: #666; margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <h1>🤖 智能回答助手</h1>
+    <div class="status">状态: <span id="status">就绪</span></div>
+    
+    <div id="chat">
+        <div class="ai"><b>AI:</b> 你好！我是智能助手，请提问。</div>
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <input id="input" placeholder="输入问题..." autocomplete="off">
+        <button onclick="send()">发送</button>
+    </div>
+    
+    <script>
+        const chat = document.getElementById('chat');
+        const input = document.getElementById('input');
+        const status = document.getElementById('status');
+        
+        function addMessage(who, text) {
+            const div = document.createElement('div');
+            div.className = who;
+            div.innerHTML = `<b>${who === 'user' ? '你' : 'AI'}:</b> ${text}`;
+            chat.appendChild(div);
+            chat.scrollTop = chat.scrollHeight;
+        }
+        
+        function send() {
+            const text = input.value.trim();
+            if (!text) return;
+            
+            addMessage('user', text);
+            input.value = '';
+            status.textContent = '思考中...';
+            
+            fetch('http://localhost:3000/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ question: text })
+            })
+            .then(res => {
+                if (!res.ok) throw new Error(`HTTP错误: ${res.status}`);
+                return res.json();
+            })
+            .then(data => {
+                addMessage('ai', data.answer);
+                status.textContent = '就绪';
+            })
+            .catch(err => {
+                addMessage('ai', '错误: ' + err.message);
+                status.textContent = '错误';
+            });
+        }
+        
+        input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') send();
+        });
+        
+        // 自动聚焦
+        input.focus();
+    </script>
+</body>
+</html>

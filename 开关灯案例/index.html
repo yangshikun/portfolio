@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript开关灯</title>
+    <style>
+        body {
+            text-align: center;
+            padding: 50px;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            transition: background-color 0.5s ease;
+        }
+        
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: inline-block;
+        }
+        
+        #light {
+            width: 200px;
+            height: 300px;
+            cursor: pointer;
+            border-radius: 10px;
+            border: 3px solid #ddd;
+            transition: transform 0.3s;
+        }
+        
+        #light:hover {
+            transform: scale(1.05);
+        }
+        
+        .controls {
+            margin: 20px 0;
+        }
+        
+        button {
+            padding: 12px 25px;
+            margin: 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        #toggleBtn {
+            background-color: #4CAF50; /* 绿色 - 开灯 */
+        }
+        
+        #toggleBtn:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+        
+        #resetBtn {
+            background-color: #f44336; /* 红色 - 重置 */
+        }
+        
+        #resetBtn:hover {
+            background-color: #d32f2f;
+            transform: translateY(-2px);
+        }
+        
+        .status {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #666;
+        }
+        
+        .status span {
+            font-weight: bold;
+            color: #2196F3;
+        }
+        
+        /* 开灯时的背景 */
+        .light-on {
+            background-color: #fff9c4 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JavaScript开关灯案例</h1>
+        
+        <!-- 灯泡图片 - 使用你作业中的文件名 -->
+        <img id="light" src="pic_bulboff.gif" alt="电灯">
+        
+        <div class="controls">
+            <!-- 控制按钮 -->
+            <button id="toggleBtn">开灯</button>
+        
+        </div>
+        
+        <!-- 状态显示 -->
+        <p class="status">当前状态: <span id="statusText">关灯</span></p>
+        
+        <p>点击图片或按钮开关灯</p>
+    </div>
+    
+    <!-- 引入JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

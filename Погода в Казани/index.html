@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>喀山天气（简化版）</title>
+    <style>
+        body { font-family: Arial; text-align: center; padding: 40px; background: #e3f2fd; }
+        .container { background: white; padding: 30px; border-radius: 15px; display: inline-block; }
+        .temp { font-size: 48px; color: #2196F3; margin: 20px; }
+        .loading { color: #666; margin: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌤️ Погода в Казани</h1>
+        <div class="temp" id="temperature">--°C</div>
+        <div id="description">Получение данных...</div>
+        <div class="loading" id="loading"></div>
+        <button onclick="getWeather()" style="margin-top:20px; padding:10px 20px;">🔄 Обновить</button>
+    </div>
+
+    <script>
+        async function getWeather() {
+            const tempEl = document.getElementById('temperature');
+            const descEl = document.getElementById('description');
+            const loadingEl = document.getElementById('loading');
+            
+            loadingEl.textContent = "Запрос к API...";
+            
+            try {
+                // 方案1：尝试访问 wttr.in（有时需要科学上网）
+                const response = await fetch('https://wttr.in/Kazan?format=3');
+                if (!response.ok) throw new Error('API请求失败');
+                
+                const text = await response.text();
+                // 格式如："Kazan: ☀️ +7°C"
+                const tempMatch = text.match(/[+-]?\d+/);
+                
+                if (tempMatch) {
+                    tempEl.textContent = tempMatch[0] + '°C';
+                    descEl.textContent = text;
+                } else {
+                    throw new Error('数据解析失败');
+                }
+                
+                loadingEl.textContent = "✓ Данные обновлены: " + new Date().toLocaleTimeString('ru-RU');
+                
+            } catch (error) {
+                // 方案2：备用方案 - 使用另一个免费API
+                try {
+                    loadingEl.textContent = "Попытка резервного API...";
+                    
+                    // 使用另一个免费天气API（无需密钥）
+                    const backupResponse = await fetch('https://api.open-meteo.com/v1/forecast?latitude=55.7964&longitude=49.1089&current_weather=true');
+                    const backupData = await backupResponse.json();
+                    
+                    tempEl.textContent = backupData.current_weather.temperature + '°C';
+                    descEl.textContent = 'Температура от Open-Meteo';
+                    loadingEl.textContent = "✓ Резервные данные загружены";
+                    
+                } catch (backupError) {
+                    // 方案3：最终备用方案 - 模拟数据
+                    tempEl.textContent = '7°C';
+                    descEl.textContent = 'Облачно (локальные данные)';
+                    loadingEl.textContent = "⚠️ Используются локальные данные";
+                }
+            }
+        }
+        
+        // 页面加载时自动获取
+        getWeather();
+    </script>
+</body>
+</html>
